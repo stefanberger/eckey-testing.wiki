@@ -1,12 +1,12 @@
-The following example shows how to sign Linux kernel modules using an ECC key provided by a Pkcs11 device. We use softhsm2 as an example Pkcs11 device since it is commonly available. The p11-tool and certtool we are using is part of the GnuTLS package.
+The following example shows how to sign Linux kernel modules using an ECC key provided by a Pkcs11 device. We use softhsm2 as an example Pkcs11 device since it is commonly available. The p11tool and certtool we are using is part of the GnuTLS package.
 
 # Setting up SoftHSM2
 
 First we install softhsm2 and gnutls and setup softhsm2:
 
 ```
-  #> sudo apt-get install -y softhsm gnutls-bin p11-kit     # Debian/Ubuntu
-  #> sudo dnf install -y softhsm gnutls-utils p11-kit       # Fedora/RedHat
+  #> sudo apt-get install -y softhsm gnutls-bin p11-kit              # Debian/Ubuntu
+  #> sudo dnf install -y softhsm gnutls-utils p11-kit pcsc-lite      # Fedora/RedHat
 
   #> mkdir -p ~/.config/softhsm2/tokens
 
@@ -28,7 +28,7 @@ At this point you may want to put the `export SOFTHSM2_CONF=...` line into your 
 
 # Creating an ECC Key
 
-Now we use p11-tool to create the ECC key for signing the kernel modules. Using ECC keys for it is/will be possible with linux 5.13. We can also create an RSA key for older kernels by simply replacing the `ecc` argument below with `rsa`.
+Now we use p11tool to create the ECC key for signing the kernel modules. Using ECC keys for it is/will be possible with Linux 5.13. We can also create an RSA key for older kernels by simply replacing the `ecc` argument below with `rsa`.
 
 In every step involving Pkcs11 URIs we have to use the Pkcs11 URIs shown in the local output. So, do not just copy all the command lines here! All URIs used on the command line have to be surrounded by single quotes (').
 
@@ -150,7 +150,7 @@ GNUTLS_PIN=my-pin p11tool --load-certificate ./pkcs11-cert.pem --login --write -
   'pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken;id=%5E%F5%C0%23%AB%C9%B9%72%9F%23%24%C5%83%DB%42%44%83%14%BA%9C;object=modsignkey;type=private'
 ```
 
-Now the setup is done and we have to configure Linux to build the kernel with this module. The easiest way to do this is to edit Linux's `.config` and set our key's pkcs11 URI like this:
+Now the key setup is done and we have to configure Linux to build the kernel with this module. The easiest way to do this is to edit Linux's `.config` and set our key's Pkcs11 URI like this:
 
 ```
 #
@@ -171,7 +171,7 @@ CONFIG_SYSTEM_BLACKLIST_HASH_LIST=""
 Now we can build the kernel:
 
 ```
- #> make -j32 && make modules -j32 && BULID_SIGN_PIN=my-pin make modules_install && make install
+ #> make -j32 && make modules -j32 && KBULID_SIGN_PIN=my-pin make modules_install && make install
 ```
 
 When `modules_install` is worked on you can see pcscd becoming busy. That's the sign that SoftHSM2 is signing modules.
