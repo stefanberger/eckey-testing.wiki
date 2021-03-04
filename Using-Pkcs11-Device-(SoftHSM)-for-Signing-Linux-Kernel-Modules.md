@@ -28,9 +28,9 @@ At this point you may want to put the `export SOFTHSM2_CONF=...` line into your 
 
 # Creating an ECC Key
 
-Now we use p11-tool to create the ECC key for signing the kernel modules. Using ECC keys for it is/will be possible with linux 5.13. One can also create an RSA key for older kernels by simply replacing the `ecc` argument below with `rsa`.
+Now we use p11-tool to create the ECC key for signing the kernel modules. Using ECC keys for it is/will be possible with linux 5.13. We can also create an RSA key for older kernels by simply replacing the `ecc` argument below with `rsa`.
 
-In every step involving Pkcs11 URIs one has to use the Pkcs11 URIs shown in the local output. So, do not just copy all the command lines here. All URIs used on the command line have to be surrounded by single quotes (').
+In every step involving Pkcs11 URIs we have to use the Pkcs11 URIs shown in the local output. So, do not just copy all the command lines here! All URIs used on the command line have to be surrounded by single quotes (').
 
 ```
 #> p11tool --list-tokens
