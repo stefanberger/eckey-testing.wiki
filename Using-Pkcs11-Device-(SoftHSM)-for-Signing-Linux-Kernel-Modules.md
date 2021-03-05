@@ -63,13 +63,14 @@ Object 0:
         Label: modsignkey
         Flags: CKA_WRAP/UNWRAP; CKA_PRIVATE; CKA_NEVER_EXTRACTABLE; CKA_SENSITIVE;
         ID: 5e:f5:c0:23:ab:c9:b9:72:9f:23:24:c5:83:db:42:44:83:14:ba:9c
+
+ #> KEYURI='pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken;id=%5E%F5%C0%23%AB%C9%B9%72%9F%23%24%C5%83%DB%42%44%83%14%BA%9C;object=modsignkey;type=private'
 ```
 
 We now have our private key's URI in the URL line above. Now we need to create a self-signed certificate using certtool using this key URI. When we do this we accept most of the defaults and only enter 'testkey' for the Common name and '1000' for the number of days the certificate will be valid:
 
 ```
- #> GNUTLS_PIN=my-pin certtool -s --load-privkey \
-  'pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken;id=%5E%F5%C0%23%AB%C9%B9%72%9F%23%24%C5%83%DB%42%44%83%14%BA%9C;object=modsignkey;type=private' --outfile pkcs11-cert.pem
+ #> GNUTLS_PIN=my-pin certtool -s --load-privkey ${KEYURI} --outfile pkcs11-cert.pem
 Generating a self signed certificate...
 Please enter the details of the certificate's distinguished name. Just press enter to ignore a field.
 Common name: testkey
@@ -146,8 +147,7 @@ Signing certificate...
 In the next step we have to load the certificate into SoftHSM so it's available for the kernel module signing process. We again need the key URI.
 
 ```
-GNUTLS_PIN=my-pin p11tool --load-certificate ./pkcs11-cert.pem --login --write --label testcert \
-  'pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken;id=%5E%F5%C0%23%AB%C9%B9%72%9F%23%24%C5%83%DB%42%44%83%14%BA%9C;object=modsignkey;type=private'
+GNUTLS_PIN=my-pin p11tool --load-certificate ./pkcs11-cert.pem --login --write --label testcert ${KEYURI}
 ```
 
 Now the key setup is done and we have to configure Linux to build the kernel with this module. The easiest way to do this is to edit Linux's `.config` and set our key's Pkcs11 URI like this:
