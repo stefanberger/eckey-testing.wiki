@@ -171,7 +171,7 @@ CONFIG_SYSTEM_BLACKLIST_HASH_LIST=""
 Now we can build the kernel:
 
 ```
- #> make -j32 && make modules -j32 && sudo KBULID_SIGN_PIN=my-pin make modules_install && sudo make install
+ #> make -j32 && sudo KBULID_SIGN_PIN=my-pin make modules_install && sudo make install
 ```
 
 When `modules_install` is worked on you can see pcscd becoming busy. That's the sign that SoftHSM2 is signing modules.
