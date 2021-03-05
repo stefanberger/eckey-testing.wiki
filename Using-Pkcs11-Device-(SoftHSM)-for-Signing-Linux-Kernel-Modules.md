@@ -55,7 +55,8 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwHA9xtNnMXs/K2czYXIVzkGpbrG9
 SGZS6bDyEeg00LV3IkLYysXkGdhuniDDGz9S5PNuxsCnn2rXT10p6JH4/g==
 -----END PUBLIC KEY-----
 
- #> GNUTLS_PIN=my-pin p11tool --list-privkeys --login 'pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken'
+ #> GNUTLS_PIN=my-pin p11tool --list-privkeys --login \
+'pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken'
 Object 0:
         URL: pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken;id=%5E%F5%C0%23%AB%C9%B9%72%9F%23%24%C5%83%DB%42%44%83%14%BA%9C;object=modsignkey;type=private
         Type: Private key (EC/ECDSA-SECP256R1)
