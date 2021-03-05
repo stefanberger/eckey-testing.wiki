@@ -71,7 +71,6 @@ We now have our private key's URI in the URL line above. Now we need to create a
  #> GNUTLS_PIN=my-pin certtool -s --load-privkey \
   'pkcs11:model=SoftHSM%20v2;manufacturer=SoftHSM%20project;serial=ac9eb2cc597da816;token=mytoken;id=%5E%F5%C0%23%AB%C9%B9%72%9F%23%24%C5%83%DB%42%44%83%14%BA%9C;object=modsignkey;type=private' --outfile pkcs11-cert.pem
 Generating a self signed certificate...
-*** Only few tries left before locking!
 Please enter the details of the certificate's distinguished name. Just press enter to ignore a field.
 Common name: testkey
 UID:
