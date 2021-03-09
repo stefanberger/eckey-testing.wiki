@@ -150,7 +150,7 @@ In the next step we have to load the certificate into SoftHSM so it's available 
 GNUTLS_PIN=my-pin p11tool --load-certificate ./pkcs11-cert.pem --login --write --label testcert "${KEYURI}"
 ```
 
-Now the key setup is done and we have to configure Linux to build the kernel with this module. The easiest way to do this is to edit Linux's `.config` and set our key's Pkcs11 URI like this. Note that we **appended ";pin-value=my-pin" to the URI** so we don't have to pass the PIN when signing with the key.
+Now the key setup is done and we have to configure Linux to build the kernel with this module. The easiest way to do this is to edit Linux's `.config` and set our key's Pkcs11 URI like this. Note that we **appended ";pin-value=my-pin" to the URI** so we don't have to pass the PIN when signing with the key. We modify `CONFIG_MODULE_SIG_KEY` and set `CONFIG_MODULE_SIG_KEY_TYPE_ECDSA=y` so that ECDSA support is built into the kernel so that ECDSA-signed modules can be loaded.
 
 ```
 #
